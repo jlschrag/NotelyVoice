@@ -7,15 +7,19 @@ import android.provider.OpenableColumns
 import io.github.aakira.napier.Napier
 import java.io.File
 import java.io.FileOutputStream
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-fun Context.generateWavFile(prefix: String = RECORDING_PREFIX): File {
-    val fileName = "$prefix${System.currentTimeMillis()}$RECORDING_EXTENSION"
+fun Context.generateAudioFile(prefix: String = RECORDING_PREFIX): File {
+    val timestamp = SimpleDateFormat(DATE_TIME_PATTERN, Locale.getDefault()).format(Date())
+    val fileName = "${prefix}${timestamp}$RECORDING_EXTENSION"
     val outputFile = File(this.getExternalFilesDir(Environment.DIRECTORY_MUSIC), fileName)
     return outputFile
 }
 
 fun Context.savePickedAudioToAppStorage(uri: Uri): File? {
-    val file = generateWavFile(prefix = IMPORTING_PREFIX)
+    val file = generateAudioFile(prefix = IMPORTING_PREFIX)
     return try {
         this.contentResolver.openInputStream(uri)?.use { input ->
             FileOutputStream(file).use { output ->

@@ -115,7 +115,7 @@ class ExportSelectionInteractorImpl(
                         }
 
                         val textTitle = (titles[index].takeIf { it.isNotBlank() } ?: TEXT_BLANK_DEFAULT).take(20)
-                        val audioFileName = "${textTitle}-audio-${timestampAudio}.wav"
+                        val audioFileName = "${textTitle}-audio-${timestampAudio}.flac"
                         val mimeType = getMimeType(audioFileName)
                         val audioFile = exportFolder.createFile(mimeType, audioFileName)
                             ?: return@withContext Result.failure(Exception("Failed to create audio file $index"))
@@ -149,6 +149,7 @@ class ExportSelectionInteractorImpl(
     private fun getMimeType(fileName: String): String {
         return when (fileName.substringAfterLast('.', "").lowercase()) {
             "wav" -> "audio/wav"
+            "flac" -> "audio/flac"
             "mp3" -> "audio/mpeg"
             "m4a" -> "audio/mp4"
             "ogg" -> "audio/ogg"

@@ -5,7 +5,7 @@ import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import audio.utils.IMPORTING_PREFIX
-import audio.utils.generateWavFile
+import audio.utils.generateAudioFile
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -37,8 +37,8 @@ internal class AndroidAudioConverter(
             extractor.selectTrack(audioTrackIndex)
             val format = extractor.getTrackFormat(audioTrackIndex)
 
-            // Prepare output WAV file
-            val outputFile = context.generateWavFile(prefix = IMPORTING_PREFIX)
+            // Prepare output file
+            val outputFile = context.generateAudioFile(prefix = IMPORTING_PREFIX)
 
             // Convert in chunks and report progress
             val success = processAudioInChunks(
@@ -261,8 +261,8 @@ internal class AndroidAudioConverter(
             extractor.selectTrack(audioTrackIndex)
             val format = extractor.getTrackFormat(audioTrackIndex)
 
-            // Prepare output WAV file
-            val outputFile = context.generateWavFile(prefix = IMPORTING_PREFIX)
+            // Prepare output file
+            val outputFile = context.generateAudioFile(prefix = IMPORTING_PREFIX)
 
             // Convert in chunks and report progress
             val success = processAudioInChunks(

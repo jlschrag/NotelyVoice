@@ -51,7 +51,7 @@ class PlatformViewModel (
 
     fun onExportAudio(path: String) {
         if (path.isNotBlank()) {
-            val defaultFileName = "recording_${Clock.System.now().toEpochMilliseconds()}.wav"
+            val defaultFileName = "recording_${Clock.System.now().toEpochMilliseconds()}.flac"
             _state.value = _state.value.copy(isExporting = true)
 
             platformUtils.exportRecordingWithFilePicker(

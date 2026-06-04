@@ -10,16 +10,21 @@ import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.nativeHeap
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.value
+import platform.Foundation.NSDate
+import platform.Foundation.NSDateFormatter
+import platform.Foundation.NSLocale
 import platform.Foundation.NSDocumentDirectory
 import platform.Foundation.NSError
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSURL
 import platform.Foundation.NSUserDomainMask
-import kotlin.random.Random
 
 internal fun generateNewAudioFile(prefix: String = RECORDING_PREFIX): NSURL? {
-    val randomNumber = Random.nextInt(100000, 999999)
-    val fileName = "$prefix${randomNumber}$RECORDING_EXTENSION"
+    val formatter = NSDateFormatter()
+    formatter.dateFormat = DATE_TIME_PATTERN
+    formatter.locale = NSLocale.currentLocale
+    val timestamp = formatter.stringFromDate(NSDate())
+    val fileName = "${prefix}${timestamp}$RECORDING_EXTENSION"
     val documentsDirectory = NSFileManager.defaultManager.URLsForDirectory(
         NSDocumentDirectory,
         NSUserDomainMask

@@ -181,7 +181,7 @@ class ExportSelectionInteractorImpl : ExportSelectionInteractor {
                         }
 
                         val textTitle = (titles[index].takeIf { it.isNotBlank() } ?: TEXT_BLANK_DEFAULT).take(20)
-                        val audioFileName = "${textTitle}-audio-${timestampAudio}.wav"
+                        val audioFileName = "${textTitle}-audio-${timestampAudio}.flac"
 
                         val destUrl = exportFolderUrl.URLByAppendingPathComponent(audioFileName)
                             ?: return@withContext Result.failure(Exception("Failed to create audio file path $index"))

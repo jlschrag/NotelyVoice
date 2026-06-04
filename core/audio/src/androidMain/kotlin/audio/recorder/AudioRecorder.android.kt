@@ -6,13 +6,13 @@ import android.content.pm.PackageManager
 import android.media.AudioFormat
 import androidx.core.content.ContextCompat
 import audio.utils.LauncherHolder
-import audio.utils.generateWavFile
+import audio.utils.generateAudioFile
 import com.github.squti.androidwaverecorder.WaveRecorder
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import kotlin.coroutines.resume
 
-private const val DEFAULT = "recording.wav"
+private const val DEFAULT = "recording.flac"
 
 private var selectedEncoding = AudioFormat.ENCODING_PCM_16BIT
 
@@ -27,7 +27,7 @@ actual class AudioRecorder(
     private var currentRecordingPath: String? = null
 
     actual  fun startRecording() {
-        val file = context.generateWavFile()
+        val file = context.generateAudioFile()
         currentRecordingPath = file.absolutePath
 
         recorder = WaveRecorder(file.absolutePath)
